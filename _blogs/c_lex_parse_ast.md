@@ -16,8 +16,6 @@ Anyways our initial plan was to use the dragon book, learn the concept, and impl
 
 So the class goal is to do part 1 of the book which goes over the fundamentals of compilation and by the end we should have a working compiler. I will be trying to speedrun this jawn so I can get to part 2 which goes over a bunch of optimization techniques because thats the meat and potatoes (tomatoes?) of compiler theory. I have seen dominator trees in my dreams, they're calling out to me.
 
-Lastly before I start, no I am not using AI. Why would anyone use AI on a "from scratch" project?? You're not gonna make the next `gcc` or `linux` from scatch bruh, the whole fun is that it is `your own` piece of shit implementation. If it is not a piece of shit then it doesn't have any charm (plus it ruins the purpose of learning). But I will say now that I have been slopmaxxing for senior project and (responsively?????) using AI at work so the temptation is there. 
-
 ## Chp1: Intro
 
 This chapter was more of a warmup exercise to get us ready, it was pretty fun. They gave us a mini AST and we just had to walk through it and create an interpreter for it. All we had to do was assign variables, handle a stdlib print function, and do math so nothing crazy. My code was nice and clean though and I am proud.

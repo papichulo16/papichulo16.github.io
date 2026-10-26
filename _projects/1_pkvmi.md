@@ -1,7 +1,7 @@
 ---
 layout: project
-title: "pKVMI-Mod (blogs)"
-description: "Adding VMI to pKVM with EL2 vendor modules"
+title: "pKVM-VMI (blogs)"
+description: "Adding VMI to pKVM strictly with EL2 vendor modules, no pKVM fork"
 project_tag: ctfs
 ---
 
@@ -9,7 +9,7 @@ project_tag: ctfs
 
 Adding VMI to pKVM with EL2 vendor modules
 
-Here is the [source](https://github.com/papichulo16/pkvmi-mod).
+Here is the [source](https://github.com/papichulo16/pkvm-vmi).
 
 ### Blogs
 <div class="writeup-list">
