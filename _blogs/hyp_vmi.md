@@ -177,14 +177,14 @@ int pkvm_driver_init(void) {
 ```
 
 And if I were to look at `kallsyms`: 
-``` 
+```console
 ~ # cat /proc/kallsyms | grep pkvmi_hvc
 ffffffc000fca000 b pkvmi_hvc	[pkvmi]
 ffffffc000fc1448 t __kvm_nvhe_pkvmi_hvc	[pkvmi]
 ```
 
 Well anyways, as a hail mary I tried the same for the `vm_table` and to my surprise:
-```
+```console
 ~ # cat /proc/kallsyms | grep vm_table
 ffffffc008fa6394 T __kvm_nvhe_pkvm_hyp_vm_table_init
 ffffffc0097bece8 d vm_table

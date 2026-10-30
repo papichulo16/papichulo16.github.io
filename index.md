@@ -22,4 +22,16 @@ title: Home
  <li> Other cool things </li>
 </ul>
 
-Check out my projects
+<div class="center">
+    <p>Check out my projects</p>
+</div>
+
+<div class="projects-grid">
+{% assign sorted_projects = site.projects | sort: "order" %}
+{% for p in sorted_projects %}
+  <a class="project-card" href="{{ p.url }}">
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.description }}</p>
+  </a>
+{% endfor %}
+</div>

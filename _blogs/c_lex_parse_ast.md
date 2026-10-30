@@ -33,7 +33,7 @@ God this took so fucking long, very cool once it did work though. So thankfully 
 Also the amount of shift/reduce conflicts I would introduce was hilarious. The book said `minimize shift/reduce conflicts and make sure there are no reduce/reduce conflicts`, which to me basically means that shuft/reduce conflicts dont matter and just make sure there are no reduce/reduce conflicts. I think I have like 80+ shift/reduce conflicts I have not touched because I have no reduce/reduce conflicts so hopefully that doesn't bite me in the ass later.
 
 I then implemented some nice error messages and error handling in the parser so that I can print out all of the parsing errors to the screen instead of one by one. All I did was have the lexer `strdup` the current line of source code and store it in a global var when there is a newline, then the parser will just read it if there is an error, and then handle the error to move on:
-```
+```console
 $ ./abs_syn ../../tests/nqueens.tig
 ../../tests/nqueens.tig:7.14: "    type row := intArray [ N ] of 0"
 		syntax error in line 14, near ':='
@@ -49,7 +49,7 @@ When I do the semantic analysis though I will have to add stuff to it in order t
 ## Chp4: Syntax Trees
 
 This chapter was not bad to implement, it did help me find a few issues with my parser as I went along which was nice. The book gives you a bunch of helper functions to build the tree:
-```
+```c
 A_var A_SimpleVar(A_pos pos, S_symbol sym);
 A_var A_FieldVar(A_pos pos, A_var var, S_symbol sym);
 A_var A_SubscriptVar(A_pos pos, A_var var, A_exp exp);
@@ -73,7 +73,7 @@ expseq
 Every expression is wrapped inside an `exp node` of type `sequence` which will hold an `explist` node. The head will be the actual expression and then the next node will point to another fabricated `explist` node whose head is the `expseq` type `exp` node that holds a `explist` obj with the REAL next node as a head and so on so forth for however long the expression sequence is. Now I would hope that it's not the intended way to do things, but this was the only way to build the AST without modifying the given files while also keeping the way I set up the whole grammar for the parser. 
 
 And look, the AST builds:
-```
+```console
 $ cat out         
            letExp(
             decList(

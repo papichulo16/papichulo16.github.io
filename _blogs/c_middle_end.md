@@ -38,23 +38,6 @@ struct frame_t {
   frame_t* static_link;
 
   fal_t* formals;
-struct frame_field_t {
-  S_symbol sym;
-  size_t off;
-  frame_field_t* next;
-};
-
-struct frame_ty_t {
-  S_symbol sym;
-  frame_field_t* fields;
-  frame_ty_t* next;
-};
-
-struct frame_t {
-
-  frame_t* static_link;
-
-  fal_t* formals;
   fal_t* locals;
   frame_ty_t* tys;
 
@@ -74,14 +57,6 @@ typedef struct {
   int reg;
 
 } frame_access_t;
-  fal_t* locals;
-  frame_ty_t* tys;
-
-  size_t stack_size;
-  int param_count;
-  bool shared;
-
-};
 
 typedef struct {
 

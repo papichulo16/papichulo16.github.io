@@ -45,7 +45,7 @@ This actually is not too bad, I have worked with ARM interrupts and the GIC (Gen
 On the contrary, with intel there is an idea of an IDT and a register that holds a pointer to it. When an interrupt fires, rather than going to a fixed address, the CPU will actually index into the IDT held in that register based off of the IRQ number. There it will hold a pointer to the interrupt handler function (aka ISR) and also other descripting bits since each entry is 128 bits. This is stated [here](https://wiki.osdev.org/Global_Descriptor_Table). 
 
 Anyways I ended up snatching the helper functions from [this osdev post](https://wiki.osdev.org/Interrupts_Tutorial) since I know what to do and it already does it for me. 
-```
+```c
 typedef struct {
 	uint16_t    isr_low;      // The lower 16 bits of the ISR's address
 	uint16_t    kernel_cs;    // The GDT segment selector that the CPU will load into CS before calling the ISR
@@ -82,7 +82,7 @@ This is so that way when the interrupt is handled, it does not mess with whateve
 In the keyboard interrupt handler, I read the output buffer flag in bit 1 from the status buffer in port 0x64. If it is set then that means that we got a scancode to read. The scancodes don't directly map out to ASCII values so I asked ChatGPT to generate me a lookup table that would map them out, again I could do this by hand... but why would I do that?
 
 From there I would print to the screen whatever character is read from the input and then I would send out an End of Interrupt (EoI) back to the PIC to tell it that I am ready to take in another interrupt. Here is the handler code, it is pretty basic:
-```
+```c
 void keyboard_int_handler() {
     // status register bit 1 = output  buffer status
     if ((inb(0x64) & 1) == 0)

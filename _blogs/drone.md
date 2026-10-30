@@ -12,7 +12,7 @@ This challenge was pretty fun, and definitely learned a good lesson.
 
 So this challenge is basically just custom instructions sent to a drone and eventually you will be able to find a bug somewhere. At first (and for quite a while) I tried to to it in Ghidra, the problem is that it had a problem with the jumptable and it became a pain.
 
-```
+```c
 /* WARNING: Could not recover jumptable at 0x0040139a. Too many branches */
 ```
 

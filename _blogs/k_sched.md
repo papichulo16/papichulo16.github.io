@@ -20,7 +20,7 @@ Since I am only using one CPU core for the time being until I decide to implemen
 
 ### Context save + restore
 So obviously the most important part of a scheduler is the fact that it must be able to save the whole state of a task at the time of an interrupt before switching to a new task, and then restoring it once it is that task's turn again. This is the struct I am using for ctx save and restore:
-```
+```c
 struct regs_context {
     uint64_t r15, r14, r13, r12, r11, r10, r9, r8;
     uint64_t rsi, rdi, rbp, rdx, rcx, rbx, rax;
@@ -29,7 +29,7 @@ struct regs_context {
 ```
 
 So for that I want to tell you something very silly, at first I MANUALLY calculated all offsets in the stack and wrote it to the other MANUALLY calculated offset in the `regs_context` struct HAHAHA:
-```
+```c
 void mk_thread_ctx_save(struct regs_context* ctx) {
 
     asm volatile (
@@ -62,7 +62,7 @@ void mk_thread_ctx_save(struct regs_context* ctx) {
 ```
 
 Not only is this horribly disgusting and awful to debug, but also it made it so that if I EVER pushed anything to the stack inside of the timer handler function I would have to also change those offsets!!! It wasn't until a bit later that I got the epiphany to move the value of RSP into RDI before calling the timer handler function in C and then using that as a stack pointer parameter for the state before the function call!!! Here is the same function but now nicer:
-```
+```c
 void mk_thread_ctx_save_from_stack(struct regs_context* ctx, uint64_t* stack) {
     ctx->rax = stack[0];
     ctx->rbx = stack[1];
@@ -105,7 +105,7 @@ So much nicer!!!
 I don't want this blog to be crazy long so I will only go over the important things, things like thread create, thread kill, etc are self explanatory so I will disregard. I will say in thread create I use the temporary page allocator I talked about earlier to allocate a new stack for each task.
 
 In here, I will talk about two main important functions: the timer ISR and the context switch function. Here is the thread object structure:
-```
+```c
 struct mk_thread_obj {
     enum ThreadState state;
     struct regs_context regs;
@@ -120,7 +120,7 @@ struct mk_thread_obj {
 ```
 
 All the timer ISR function does is time slicing, initializing tasks that havent ran yet, and also switch context in between tasks if needed. This is the code:
-```
+```c
 void mk_timer_int_handler(uint64_t* stack) {
     
     mk_working_thread = mk_get_working_thread();

@@ -31,7 +31,7 @@ The way I made my vmmap function is by just recursively walking through a set pa
 As of now physical memory still exists since I haven't created a way to translate the read physical page table entry address and then find its virtual memory to modify. My plan is to just do some AVL tree or something to have to translate but as of now I just want to get THIS working and then later I will do it. 
 
 This is the code:
-```
+```c
 
 uint8_t* kern_get_next_free_l1_addr(uint8_t* p){
     
@@ -69,7 +69,7 @@ The way that I structured my slab allocator is very similar to the way the Linux
 Since for now I can only create one page and I don't have a buddy allocator, I can only create objects of up to 4K divided by 2 because the objects still need metadata inside them, so 2K objects max. The way it is structured is I have cache nodes that have an array of buckets for different sizes and then they will hold linked lists with the slabs for that specific size, and each slab will hold as many objects as possible of that size. 
 
 It is a very simple implementation that you can discern from these structure definitions alone:
-```
+```c
 // 8, 16, 32, 64, 128, 256, 512, 1024, 2048
 #define NUM_BUCKETS 9
 

@@ -10,7 +10,7 @@ description: "Rewriting scheduler with dynamic memory, multitask sync, creating 
 So now that I have a dynamic allocator (or so I thought, it was actually broken as seen later LOL) I am going to redo all of the scheduler, make it cleaner code, and create semaphores so I can have syncronyzation. 
 
 This part was ezpz, all I did was have a ready queue that I would cycle over and then if a semaphore was hit, it would go to that queue and get out of the ready queue if the num was below 0. I will say, the timer ISR was well refactored and now it is SO NICE to look at (it started looking shitty the more I kept adding to it, as it usually goes):
-```
+```c
 void _mk_timer_int_handler(uint64_t* stack) {
 
   mk_working_thread = mk_get_working_thread();
@@ -42,7 +42,7 @@ I dont usually talk about bugs I come across because there are always bugs, but 
 
 ## Bug one
 So to recap I am running this on `x86_64`, now with this in mind I want to give you a snippet of code and see if you  can spot the bug. Keep in mind ctx is an object that is used for saving and restoring context, also the stack variable is a pointer to the stack right before calling the handler function:
-```
+```c
 void mk_thread_ctx_save_from_stack(struct regs_context* ctx, uint64_t* stack) {
     ctx->rax = stack[0];
     ctx->rbx = stack[1];
@@ -84,7 +84,7 @@ Got it? The problem was that after every timer interrupt the stack seemed to not
 The problem is that never happens, and to my understanding it shouldnt. But from debugging for some reason I saw that the interrupt and IRETQ are goning to both push and pop all 5 interrupt registers into the stack as if it were a user interrupt. Is there somethign I dont understand with the PIC or PIT? because when I made it handle RSP and SS no matter what, my kernel stopped having issues.
 
 This was quite a bit of GDBing to figure out, and after doing some research, the thing is that this is designed for 32 bit systems!!! 64 bit systems push all 5 `RIP` `CS` `RFLAGS` `RSP` `SS` on interrupts no matter if it is coming from privilaged space or not, while on 32 bit systems it will only push the first three if it is coming from kernel space and all 5 if its coming from user. here is the fixed code:
-```
+```c
 void mk_thread_ctx_save_from_stack(struct regs_context* ctx, uint64_t* stack) {
     ctx->rax = stack[0];
     ctx->rbx = stack[1];
