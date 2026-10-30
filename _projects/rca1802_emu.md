@@ -1,4 +1,5 @@
 ---
+order: 6
 layout: project
 title: "RCA 1802 System Emulator"
 description: "Embedded System Emulator for the RCA1802 chip"

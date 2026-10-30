@@ -19,7 +19,8 @@
       <div class="dropdown">
         <span><a href="/projects">Projects ▾</a></span>
         <div class="dropdown-content">
-          {% for project in site.projects %}
+          {% assign sorted_projects = site.projects | sort: "order" %}
+          {% for project in sorted_projects %}
             <a href="{{ project.url }}">{{ project.title }}</a>
           {% endfor %}
         </div>

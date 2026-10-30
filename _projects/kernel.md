@@ -1,4 +1,5 @@
 ---
+order: 1
 layout: project
 title: "Kernel (blogs)"
 description: "Hobby kernel made from scratch. Very fun"

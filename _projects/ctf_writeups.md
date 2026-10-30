@@ -1,4 +1,5 @@
 ---
+order: 5
 layout: project
 title: "PWN Writeups (blogs)"
 description: "Writeups from interesting CTF challenges"

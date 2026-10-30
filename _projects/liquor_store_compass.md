@@ -1,4 +1,5 @@
 ---
+order: 7
 layout: project
 title: "Liquor Store Compass"
 description: "STM32 project that points to the nearest liquor store"

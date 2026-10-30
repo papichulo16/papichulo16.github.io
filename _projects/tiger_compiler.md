@@ -1,4 +1,5 @@
 ---
+order: 2
 layout: project
 title: "Tiger Compiler (blogs)"
 description: "Compiler from scratch following the \"Modern Compiler Implementation in C\" book "

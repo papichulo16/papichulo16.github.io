@@ -1,4 +1,5 @@
 ---
+order: 3
 layout: project
 title: "pKVM-VMI (blogs)"
 description: "Adding VMI to pKVM strictly with EL2 vendor modules, no pKVM fork"

@@ -1,4 +1,5 @@
 ---
+order: 8
 layout: project
 title: "C.R.A.P"
 description: "Completely Reasonable Auto PWNer"
